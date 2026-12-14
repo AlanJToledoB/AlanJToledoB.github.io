@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -19,10 +19,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <!-- Hojas de estilo -->
-    <link rel="stylesheet" href="./assets/stylesheet/loader.css">
-    <link rel="stylesheet" href="./assets/stylesheet/index.css">
-    <link rel="stylesheet" href="./assets/stylesheet/tablet.css" media="screen and (min-width: 760px)">
-    <link rel="stylesheet" href="./assets/stylesheet/desktop.css" media="screen and (min-width: 980px)">
+    <link rel="stylesheet" href="./assets/stylesheet/minimal.css">
 
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,140 +32,6 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="./assets/nuvas img/mi logo.png">
 </head>
-<style>
-    /* Estilos para los enlaces */
-    .social-link {
-        color: #555;
-        text-decoration: none;
-        transition: color 0.3s;
-        font-size: 24px;
-        margin: 5px;
-        font-family: 'Cooper Hewitt';
-    }
-
-    /* Estilos para el hover de los enlaces */
-    .social-link:hover {
-        color: #555;
-    }
-
-    /* Estilos para LinkedIn */
-    .social-link[href^="https://www.linkedin.com/"]:hover {
-        color: #0077B5;
-    }
-
-    /* Estilos para Twitter */
-    .social-link[href^="https://twitter.com/"]:hover {
-        color: #1DA1F2;
-    }
-
-    /* Estilos para Instagram */
-    .social-link[href^="https://www.instagram.com/"]:hover {
-        color: #E4405F;
-    }
-
-    /* Estilos para GitHub */
-    .social-link[href^="https://github.com/"]:hover {
-        color: #333;
-    }
-
-    .mi-footer-link {
-        color: #333;
-        text-decoration: none;
-        margin: 10px;
-    }
-
-    /* Estilos para el hover de los enlaces */
-    .mi-footer-link:hover {
-        color: #555;
-    }
-
-    .cards--habilidades {
-        transition: box-shadow .2s !important;
-    }
-
-
-    .enlaces {
-        padding-top: 20px;
-        padding-bottom: 10px;
-        border-top: #555 2px solid;
-        color: #555;
-        display: flex;
-        flex-wrap: wrap;
-        font-size: 12px;
-    }
-
-    .enlaces-footer-productos {
-        width: 50%;
-    }
-
-    .enlaces-footer-productos ul li a {
-        text-decoration: none;
-        /* Elimina el subrayado del enlace */
-        color: inherit;
-        /* Hereda el color del texto del contenedor padre */
-        font-size: 15px;
-    }
-
-    /* Estilos del preloader */
-    .preloader {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        backdrop-filter: blur(8px);
-        /* Agrega el efecto de desenfoque */
-        background-color: rgba(0, 0, 0, 0.5);
-        /* Cambia el color de fondo según tus preferencias */
-        z-index: 9999;
-        opacity: 1;
-        animation: preloader-fadeOut 0.5s 2s forwards;
-    }
-
-    .preloader__image {
-        width: 200px;
-        /* Ajusta el tamaño de la imagen según tus necesidades */
-        height: auto;
-        margin-bottom: 20px;
-    }
-
-
-
-    @keyframes preloader-rotate {
-        0% {
-            transform: rotate(0deg);
-        }
-
-        100% {
-            transform: rotate(360deg);
-        }
-    }
-
-    @keyframes preloader-fadeOut {
-        0% {
-            opacity: 1;
-        }
-
-        100% {
-            opacity: 0;
-        }
-    }
-
-    .puntos1-proyectos:hover,
-    .puntos2-proyectos:hover {
-        opacity: 0.5;
-    }
-
-    @media (max-width: 768px) {
-        .enlaces-footer-productos {
-            width: 100%;
-        }
-    }
-</style>
 
 <body>
     <div class="preloader">
@@ -215,6 +78,11 @@
                     <p data-section="home" data-value="parrafo-info">
                         Estudiante de ingeniería informática con 3 años de experiencia en desarrollo web, en este momento me dedico a seguir aprendiendo y creando soluciones digitales.
                     </p>
+                </div>
+
+                <div class="home_actions">
+                    <a class="home_primary" href="#proyectos">Ver proyectos</a>
+                    <a class="home_secondary" href="#contacto">Contactarme</a>
                 </div>
             </div>
 
@@ -331,7 +199,7 @@
         </section>
 
 
-        <section class="habilidades" id="habilidades">
+        <section class="habilidades" id="habilidades-back">
             <h1 data-section="habilidades" class="brd-top" data-value="title">Habilidades para el desarrollo Back-End
             </h1>
 
@@ -414,7 +282,7 @@
         </section>
 
         <!-- Proyectos -->
-        <section class="proyectos" id="proyectos">
+        <section class="proyectos" id="estudios">
             <h1 data-section="proyectos" data-value="title" class="brd-top">Algunos Estudios</h1>
 
             <img src="./assets/nuvas img/decoracion.png" alt="Decoración puntos" class="puntos1-proyectos">

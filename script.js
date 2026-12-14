@@ -8,8 +8,10 @@ const textsToChange = document.querySelectorAll('[data-section]');
 /* ===== Loader =====*/
 window.addEventListener('load', () => {
     const contenedorLoader = document.querySelector('.container--loader');
-    contenedorLoader.style.opacity = 0;
-    contenedorLoader.style.visibility = 'hidden';
+    if (contenedorLoader) {
+        contenedorLoader.style.opacity = 0;
+        contenedorLoader.style.visibility = 'hidden';
+    }
 })
 
 /*===== Header =====*/
@@ -47,9 +49,11 @@ const changeLanguage = async language => {
     }
 }
 
-flagsElement.addEventListener('click', (e) => {
-    changeLanguage(e.target.parentElement.dataset.language);
-})
+if (flagsElement) {
+    flagsElement.addEventListener('click', (e) => {
+        changeLanguage(e.target.parentElement.dataset.language);
+    });
+}
 
 /*===== class active por secciones =====*/
 window.addEventListener('scroll', () => {
@@ -59,11 +63,14 @@ window.addEventListener('scroll', () => {
         const sectionTop = current.offsetTop - 100;
         const sectionId = current.getAttribute('id');
 
+        const sectionLink = document.querySelector('nav a[href*=' + sectionId + ']');
+        if (!sectionLink) return;
+
         if (scrollY > sectionTop && scrollY < sectionTop + sectionHeight) {
-            document.querySelector('nav a[href*=' + sectionId + ']').classList.add('active');
+            sectionLink.classList.add('active');
         }
         else {
-            document.querySelector('nav a[href*=' + sectionId + ']').classList.remove('active');
+            sectionLink.classList.remove('active');
         }
     });
 });
