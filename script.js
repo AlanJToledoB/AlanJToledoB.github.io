@@ -91,3 +91,38 @@ document.querySelector('.go-top-container').addEventListener('click', () => {
         behavior: 'smooth'
     });
 });
+
+/*===== Carrusel simple de proyectos =====*/
+document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+    const slides = [...carousel.querySelectorAll('.carousel__slide')];
+    const dotsContainer = carousel.querySelector('.carousel__dots');
+    let currentSlide = 0;
+
+    const showSlide = (index) => {
+        currentSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+            slide.classList.toggle('is-active', slideIndex === currentSlide);
+        });
+        dotsContainer.querySelectorAll('.carousel__dot').forEach((dot, dotIndex) => {
+            dot.classList.toggle('is-active', dotIndex === currentSlide);
+        });
+    };
+
+    slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel__dot';
+        dot.setAttribute('aria-label', `Mostrar imagen ${index + 1}`);
+        dot.addEventListener('click', () => showSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+
+    carousel.querySelector('.carousel__button--prev').addEventListener('click', () => {
+        showSlide(currentSlide - 1);
+    });
+    carousel.querySelector('.carousel__button--next').addEventListener('click', () => {
+        showSlide(currentSlide + 1);
+    });
+
+    showSlide(0);
+});
